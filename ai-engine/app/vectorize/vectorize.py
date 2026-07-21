@@ -1761,9 +1761,14 @@ def _fit_human_style_path(
     # already large enough to erase details visible in the supplied paths.
     if subpixel_source and options.accuracy == "maximum" and _is_jp_client_exact(options):
         document_scale = _document_scale(image)
+        # The tight envelope keeps clean edges exact. The escalating tail is a
+        # topology rescue for thin structures (flower stamen/filament isocurves
+        # that self-intersect under a tight RDP): a coarser simplification of
+        # THAT one contour is preferable to failing the whole document, and it
+        # surfaces as a review item downstream.
         simplification_epsilons = tuple(
             value * fuzz_tolerance_scale / document_scale
-            for value in (0.05, 0.075, 0.10, 0.15, 0.20)
+            for value in (0.05, 0.075, 0.10, 0.15, 0.20, 0.35, 0.6, 1.0, 1.8, 3.0, 5.0)
         )
     else:
         simplification_epsilons = (
@@ -1785,16 +1790,23 @@ def _fit_human_style_path(
         if not has_self_intersection([tuple(map(float, point)) for point in candidate]):
             anchors = candidate
             break
-    if anchors is None and subpixel_source and _is_jp_client_exact(options):
-        raise VectorizationError(
-            "JP Client Exact could not simplify a sub-pixel contour without changing its topology"
-        )
     if anchors is None:
         # A sub-pixel marching loop can retrace itself over a fraction of one
-        # pixel (common for tea fragments and chain highlights). Preserve the
-        # component with a local convex envelope instead of aborting the whole
-        # Photoshop document because one microscopic loop cannot survive RDP.
+        # pixel (tea fragments, chain highlights, and thin flower stamens /
+        # filaments whose alpha isocurve is a near-zero-area sliver). Preserve
+        # the component with a local convex envelope instead of aborting the
+        # whole Photoshop document because one microscopic loop cannot survive
+        # RDP. In JP Exact this rescue is allowed ONLY for a small sliver: a
+        # large silhouette that cannot be simplified is a real failure and
+        # must still raise rather than be convexified into a blob.
         raw_points = np.asarray(contour, dtype=np.float32).reshape(-1, 2)
+        sliver_area = abs(cv2.contourArea(raw_points.reshape(-1, 1, 2)))
+        image_area = float(max(1, shape[0] * shape[1]))
+        is_small_sliver = sliver_area <= max(256.0, 0.0008 * image_area)
+        if subpixel_source and _is_jp_client_exact(options) and not is_small_sliver:
+            raise VectorizationError(
+                "JP Client Exact could not simplify a sub-pixel contour without changing its topology"
+            )
         hull = cv2.convexHull(raw_points.reshape(-1, 1, 2)).reshape(-1, 2).astype(np.float64)
         if len(hull) < 3 or abs(cv2.contourArea(hull.astype(np.float32))) <= 1e-8:
             raise VectorizationError("Topology check could not produce a valid simplified contour")
@@ -2537,7 +2549,14 @@ def vectorize_mask(
         minimum_component_area = min(minimum_component_area, 1)
     minimum_area_preview = minimum_component_area / max(document_scale ** 2, 1e-6)
 
+    # A contour this small is a 1-2 px sliver (spider-thread fragment, alpha
+    # speckle). If it cannot be represented it is dropped, never fatal — a
+    # retoucher would not draw it. Larger contours that fail are real errors.
+    droppable_failure_area = max(64.0, 0.0004 * float(mask.shape[0] * mask.shape[1]))
+    dropped_slivers = 0
+
     def _build_candidates(idealize_fuzz: bool) -> list[PathCandidate]:
+        nonlocal dropped_slivers
         built: list[PathCandidate] = []
         for index, contour in enumerate(contours):
             area = abs(cv2.contourArea(np.asarray(contour, dtype=np.float32)))
@@ -2550,12 +2569,20 @@ def vectorize_mask(
             # Keep each semantic contour intact.  Photoshop 2022's per-subpath
             # point ceiling is handled by adaptive refitting below; splitting an
             # add silhouette into raster strips can change compound topology.
-            built.append(
-                _fit_human_style_path(
-                    contour, operation, mask.shape, options, image,
-                    idealize_fuzz=idealize_fuzz,
+            try:
+                built.append(
+                    _fit_human_style_path(
+                        contour, operation, mask.shape, options, image,
+                        idealize_fuzz=idealize_fuzz,
+                    )
                 )
-            )
+            except VectorizationError:
+                bbox = cv2.boundingRect(np.asarray(contour, dtype=np.float32).reshape(-1, 1, 2))
+                extent = float(max(bbox[2], bbox[3]))
+                if area <= droppable_failure_area and extent <= 8.0 / max(document_scale, 1e-6):
+                    dropped_slivers += 1
+                    continue
+                raise
         return built
 
     candidates = _build_candidates(idealize_fuzz=True)
@@ -2652,6 +2679,11 @@ def vectorize_mask(
     warnings: list[str] = []
     warnings.extend(candidate.warning for candidate in candidates if candidate.warning)
     warnings.extend(exact_review_warnings)
+    if dropped_slivers:
+        warnings.append(
+            f"Dropped {dropped_slivers} sub-pixel sliver contour(s) (spider-thread/speckle) "
+            "that could not form an editable path."
+        )
     if compound_handle_factor < 0.999:
         warnings.append(
             f"Selected compound-detail handles were shortened to {compound_handle_factor:.0%} "

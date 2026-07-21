@@ -338,10 +338,95 @@ class HeuristicGrabCutSegmenter:
         return np.where(labels == largest, 255, 0).astype(np.uint8)
 
 
+@dataclass
+class BiRefNetSegmenter:
+    """Automatic high-resolution matting segmenter — the default flow.
+
+    BiRefNet_HR needs no prompts and returns a clean silhouette plus a soft
+    alpha matte that the sub-pixel vector stage traces directly. It replaced
+    SAM as the production default because SAM's binary boundary is unreliable
+    on thin metal hardware and organic edges, where BiRefNet keeps ring holes
+    and fine structure clean (PLAN_HAND_STYLE_QUALITY Phase 3).
+    """
+
+    model: str = "hr"
+    device: str = "auto"
+    precision: str = "auto"
+    mode: str = "auto"
+    input_size: int = 2048
+    tile_size: int = 2048
+    overlap: int = 384
+    name: str = field(init=False)
+    _alpha: object = field(init=False, repr=False)
+
+    def __post_init__(self) -> None:
+        from app.segmentation.birefnet import BiRefNetAlphaSegmenter
+
+        self._alpha = BiRefNetAlphaSegmenter(
+            model=self.model,
+            device=self.device,
+            precision=self.precision,
+            mode=self.mode,
+            input_size=self.input_size,
+            tile_size=self.tile_size,
+            overlap=self.overlap,
+        )
+        self.name = self._alpha.name
+
+    def segment(
+        self,
+        image: np.ndarray,
+        mode: str,
+        points: list[PromptPoint],
+        box: PromptBox | None,
+    ) -> SegmentationOutput:
+        # BiRefNet is prompt-free; click/box hints are ignored by design.
+        rgb = np.ascontiguousarray(image[:, :, :3])
+        alpha = self._alpha.predict(rgb)  # type: ignore[attr-defined]
+        alpha = np.asarray(alpha, dtype=np.float32)
+        if alpha.shape != rgb.shape[:2]:
+            alpha = cv2.resize(alpha, (rgb.shape[1], rgb.shape[0]), interpolation=cv2.INTER_LINEAR)
+        alpha = np.clip(alpha, 0.0, 1.0)
+        mask = np.where(alpha >= 0.5, 255, 0).astype(np.uint8)
+        self.name = self._alpha.name  # type: ignore[attr-defined]
+        return SegmentationOutput(mask=mask, confidence=None, alpha=alpha)
+
+
+def _create_birefnet_segmenter() -> "BiRefNetSegmenter":
+    return BiRefNetSegmenter(
+        model=os.environ.get("AUTO_PATH_BIREFNET_MODEL", "hr").strip(),
+        device=os.environ.get("AUTO_PATH_BIREFNET_DEVICE", "auto").strip().lower(),
+        precision=os.environ.get("AUTO_PATH_BIREFNET_PRECISION", "auto").strip().lower(),
+        mode=os.environ.get("AUTO_PATH_BIREFNET_MODE", "auto").strip().lower(),
+        input_size=int(os.environ.get("AUTO_PATH_BIREFNET_INPUT_SIZE", "2048")),
+        tile_size=int(os.environ.get("AUTO_PATH_BIREFNET_TILE_SIZE", "2048")),
+        overlap=int(os.environ.get("AUTO_PATH_BIREFNET_OVERLAP", "384")),
+    )
+
+
 def create_segmenter() -> SegmentationBackend:
+    # BiRefNet_HR is the default production segmenter; "auto" prefers it and
+    # degrades to the offline OpenCV baseline only when the DL runtime is
+    # absent, preserving the repo's run-without-downloads contract.
     backend = os.environ.get("AUTO_PATH_SEGMENTER", "auto").strip().lower()
     checkpoint = os.environ.get("AUTO_PATH_SAM2_CHECKPOINT", "").strip()
     model_config = os.environ.get("AUTO_PATH_SAM2_CONFIG", "").strip()
+    if backend in {"birefnet", "birefnet_hr", "birefnet-hr"}:
+        return _create_birefnet_segmenter()
+    if backend == "auto":
+        # Prefer BiRefNet; fall back to the offline OpenCV baseline only if the
+        # deep-learning runtime is unavailable in this environment.
+        import importlib.util as _il
+
+        runtime_ready = all(
+            _il.find_spec(name) is not None for name in ("torch", "transformers", "timm")
+        )
+        if runtime_ready:
+            try:
+                return _create_birefnet_segmenter()
+            except Exception:
+                return HeuristicGrabCutSegmenter()
+        return HeuristicGrabCutSegmenter()
     if backend in {"hybrid", "sam2-birefnet", "sam2+birefnet"}:
         if not checkpoint or not model_config:
             raise RuntimeError("Hybrid SAM2+BiRefNet requires AUTO_PATH_SAM2_CHECKPOINT and AUTO_PATH_SAM2_CONFIG")
@@ -368,6 +453,6 @@ def create_segmenter() -> SegmentationBackend:
             model_config=model_config,
             device=os.environ.get("AUTO_PATH_DEVICE", "auto").strip().lower(),
         )
-    if backend not in {"auto", "opencv"}:
+    if backend != "opencv":
         raise RuntimeError(f"Unsupported AUTO_PATH_SEGMENTER: {backend}")
     return HeuristicGrabCutSegmenter()
