@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "hand-style-report-v1",
+  "date": "2026-07-18",
+  "profile": "jp-client-exact",
+  "maxEdge": 0,
+  "includeInactive": false,
+  "cases": [
+    {
+      "case": "del-hits4_蛍光グリーンのフード型ニット帽",
+      "file": "del-hits4_蛍光グリーンのフード型ニット帽.path.json",
+      "source": {
+        "width": 1536,
+        "height": 2048
+      },
+      "manualStatistics": {
+        "pathItems": 1,
+        "subpaths": 19,
+        "anchors": 467,
+        "inactiveSubpaths": 0,
+        "inactiveAnchors": 0
+      },
+      "handStyle": {
+        "gates": {
+          "sTwistFraction": true,
+          "tinyGapSegments": true,
+          "zeroHandleSideFraction": true,
+          "handleLengthOverChordMedian": true
+        },
+        "passed": 4,
+        "total": 4,
+        "values": {
+          "sTwistFraction": 0.01071,
+          "tinyGapSegments": 0,
+          "zeroHandleSideFraction": 0.3587,
+          "handleLengthOverChordMedian": 0.43,
+          "anchors": 467,
+          "subpaths": 19,
+          "chordPxMedian": 13.991
+        }
+      },
+      "oracle": {
+        "ok": false,
+        "error": "JP Client Exact rejected the final path: P95 2.846/0.300px, P99 5.018/0.450px, Hausdorff 6.323/0.600px, topologyMatch=False (reference {'components': 2, 'holes': 51, 'euler': -49}, path {'components': 1, 'holes': 46, 'euler': -45}), compoundHandleFactor=1.000, worstSubpath=0:P95=2.887,P99=5.025,H=6.323, anchors=[273, 4, 2, 2, 4, 8, 4, 4, 2, 3, 6, 4, 2, 3, 2, 6, 4, 2], orderedArc=P95=6.324,H=6.361",
+        "elapsedSeconds": 5573.104,
+        "analysis": {
+          "width": 1536,
+          "height": 2048,
+          "scale": 1.0
+        }
+      }
+    }
+  ]
+}

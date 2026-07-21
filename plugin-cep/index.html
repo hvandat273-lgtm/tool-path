@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval'" />
+    <title>AI Auto Path</title>
+    <link rel="stylesheet" href="css/panel.css" />
+  </head>
+  <body>
+    <main>
+      <h1>AI Auto Path</h1>
+      <p class="hint">Photoshop 2022 · CEP compatibility</p>
+
+      <label>Engine URL <input id="engine-url" value="http://127.0.0.1:8766" /></label>
+      <label>Local engine token <input id="engine-token" type="password" autocomplete="off" placeholder="Token từ start-sam2-engine.ps1" /></label>
+      <label>Path profile
+        <select id="path-profile">
+          <option value="jp-client-exact" selected>JP Client Exact</option>
+          <option value="compact">Compact Pen Tool</option>
+        </select>
+      </label>
+      <p class="hint">Để chính xác nhất, hãy tạo vùng chọn thô quanh chủ thể trước khi chạy. Không có vùng chọn, AI dùng Auto mode.</p>
+
+      <button id="run" type="button">Tạo AI Path</button>
+      <div id="status" role="status">Sẵn sàng.</div>
+      <pre id="quality" aria-live="polite"></pre>
+    </main>
+    <script src="js/CSInterface.js"></script>
+    <script src="js/panel.js"></script>
+  </body>
+</html>

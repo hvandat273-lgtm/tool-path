@@ -1,0 +1,9 @@
+# Optional maximum-quality alpha backend.  Install into the same environment
+# as SAM2 so both models share the CUDA/PyTorch runtime.
+transformers>=4.51,<6
+timm>=1.0,<2
+kornia>=0.8,<1
+einops>=0.8,<1
+accelerate>=1.0,<2
+safetensors>=0.5,<1
+huggingface-hub>=0.30,<2

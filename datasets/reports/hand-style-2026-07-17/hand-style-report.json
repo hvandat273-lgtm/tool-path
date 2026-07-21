@@ -1,0 +1,185 @@
+{
+  "schemaVersion": "hand-style-report-v1",
+  "date": "2026-07-17",
+  "profile": "jp-client-exact",
+  "maxEdge": 0,
+  "includeInactive": true,
+  "cases": [
+    {
+      "case": "260702H_アールグレイB_茶葉",
+      "file": "260702H_アールグレイB_茶葉.path.json",
+      "source": {
+        "width": 6600,
+        "height": 4400
+      },
+      "manualStatistics": {
+        "pathItems": 1,
+        "subpaths": 142,
+        "anchors": 2918,
+        "inactiveSubpaths": 0,
+        "inactiveAnchors": 0
+      },
+      "handStyle": {
+        "gates": {
+          "sTwistFraction": false,
+          "tinyGapSegments": false,
+          "zeroHandleSideFraction": true,
+          "handleLengthOverChordMedian": true
+        },
+        "passed": 2,
+        "total": 4,
+        "values": {
+          "sTwistFraction": 0.02193,
+          "tinyGapSegments": 1,
+          "zeroHandleSideFraction": 0.256,
+          "handleLengthOverChordMedian": 0.486,
+          "anchors": 2918,
+          "subpaths": 142,
+          "chordPxMedian": 11.309
+        }
+      },
+      "oracle": {
+        "ok": false,
+        "error": "JP Client Exact rejected a cubic outside its ordered-arc QA envelope (P95 1.058px, maximum 1.064px)",
+        "elapsedSeconds": 3310.432,
+        "analysis": {
+          "width": 6600,
+          "height": 4400,
+          "scale": 1.0
+        }
+      }
+    },
+    {
+      "case": "alphadorn_product06",
+      "file": "alphadorn_product06.path.json",
+      "source": {
+        "width": 2500,
+        "height": 2500
+      },
+      "manualStatistics": {
+        "pathItems": 1,
+        "subpaths": 24,
+        "anchors": 122,
+        "inactiveSubpaths": 15,
+        "inactiveAnchors": 552
+      },
+      "handStyle": {
+        "gates": {
+          "sTwistFraction": true,
+          "tinyGapSegments": true,
+          "zeroHandleSideFraction": false,
+          "handleLengthOverChordMedian": true
+        },
+        "passed": 3,
+        "total": 4,
+        "values": {
+          "sTwistFraction": 0.0082,
+          "tinyGapSegments": 0,
+          "zeroHandleSideFraction": 0.1762,
+          "handleLengthOverChordMedian": 0.349,
+          "anchors": 122,
+          "subpaths": 24,
+          "chordPxMedian": 30.903
+        }
+      },
+      "oracle": {
+        "ok": false,
+        "error": "JP Client Exact rejected a cubic outside its ordered-arc QA envelope (P95 1.829px, maximum 1.915px)",
+        "elapsedSeconds": 1494.723,
+        "analysis": {
+          "width": 2500,
+          "height": 2500,
+          "scale": 1.0
+        }
+      }
+    },
+    {
+      "case": "del-hits4_蛍光グリーンのフード型ニット帽",
+      "file": "del-hits4_蛍光グリーンのフード型ニット帽.path.json",
+      "source": {
+        "width": 1536,
+        "height": 2048
+      },
+      "manualStatistics": {
+        "pathItems": 1,
+        "subpaths": 19,
+        "anchors": 467,
+        "inactiveSubpaths": 0,
+        "inactiveAnchors": 0
+      },
+      "handStyle": {
+        "gates": {
+          "sTwistFraction": true,
+          "tinyGapSegments": true,
+          "zeroHandleSideFraction": true,
+          "handleLengthOverChordMedian": true
+        },
+        "passed": 4,
+        "total": 4,
+        "values": {
+          "sTwistFraction": 0.01071,
+          "tinyGapSegments": 0,
+          "zeroHandleSideFraction": 0.3587,
+          "handleLengthOverChordMedian": 0.43,
+          "anchors": 467,
+          "subpaths": 19,
+          "chordPxMedian": 13.991
+        }
+      },
+      "oracle": {
+        "ok": false,
+        "error": "JP Client Exact rejected a cubic outside its ordered-arc QA envelope (P95 1.098px, maximum 1.107px)",
+        "elapsedSeconds": 2255.45,
+        "analysis": {
+          "width": 1536,
+          "height": 2048,
+          "scale": 1.0
+        }
+      }
+    },
+    {
+      "case": "image7753",
+      "file": "image7753.path.json",
+      "source": {
+        "width": 5000,
+        "height": 3335
+      },
+      "manualStatistics": {
+        "pathItems": 1,
+        "subpaths": 317,
+        "anchors": 1951,
+        "inactiveSubpaths": 0,
+        "inactiveAnchors": 0
+      },
+      "handStyle": {
+        "gates": {
+          "sTwistFraction": true,
+          "tinyGapSegments": true,
+          "zeroHandleSideFraction": true,
+          "handleLengthOverChordMedian": true
+        },
+        "passed": 4,
+        "total": 4,
+        "values": {
+          "sTwistFraction": 0.00103,
+          "tinyGapSegments": 0,
+          "zeroHandleSideFraction": 0.2509,
+          "handleLengthOverChordMedian": 0.342,
+          "anchors": 1951,
+          "subpaths": 317,
+          "chordPxMedian": 12.219
+        }
+      },
+      "oracle": {
+        "ok": false,
+        "error": "JP Client Exact rejected a cubic outside its ordered-arc QA envelope (P95 1.104px, maximum 1.170px)",
+        "elapsedSeconds": 709.888,
+        "analysis": {
+          "width": 5000,
+          "height": 3335,
+          "scale": 1.0
+        }
+      }
+    }
+  ]
+}

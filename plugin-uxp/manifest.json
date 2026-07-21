@@ -1,0 +1,35 @@
+{
+  "manifestVersion": 4,
+  "id": "com.local.autopath.ps2022.v041",
+  "name": "AI Auto Path 2022 v0.5.0 JP",
+  "version": "0.5.0",
+  "main": "index.html",
+  "host": {
+    "app": "PS",
+    "minVersion": "23.0.0",
+    "data": {
+      "apiVersion": 2
+    }
+  },
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "autoPathPanel",
+      "label": {
+        "default": "AI Auto Path 2022 v0.5.0 JP"
+      },
+      "minimumSize": {
+        "width": 280,
+        "height": 420
+      },
+      "preferredDockedSize": {
+        "width": 320,
+        "height": 600
+      },
+      "preferredFloatingSize": {
+        "width": 360,
+        "height": 680
+      }
+    }
+  ]
+}

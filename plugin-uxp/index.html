@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="ps2022.css" />
+    <script src="ps2022.js"></script>
+    <title>AI Auto Path 2022 v0.4.1</title>
+  </head>
+  <body>
+    <section class="panel-shell">
+      <sp-heading size="S">AI AUTO PATH 2022</sp-heading>
+      <sp-body size="S" class="subtitle">SAM2 local · UXP 5.5 compatibility</sp-body>
+
+      <label class="field">
+        <span>Engine URL</span>
+        <sp-textfield id="engine-url" value="http://127.0.0.1:8766"></sp-textfield>
+      </label>
+      <label class="field">
+        <span>Local engine token</span>
+        <sp-textfield id="engine-token" type="password" placeholder="AUTO_PATH_TOKEN"></sp-textfield>
+      </label>
+
+      <div class="row">
+        <sp-button id="check-engine" variant="secondary">Check engine</sp-button>
+        <sp-button id="read-document" variant="secondary">Read document</sp-button>
+      </div>
+
+      <div class="options">
+        <label class="field"><span>Mode</span><sp-dropdown id="mode"><sp-menu slot="options"><sp-menu-item value="auto" selected>Auto Subject</sp-menu-item></sp-menu></sp-dropdown></label>
+        <label class="field"><span>Quality</span><sp-dropdown id="accuracy"><sp-menu slot="options"><sp-menu-item value="maximum" selected>Maximum</sp-menu-item><sp-menu-item value="balanced">Balanced</sp-menu-item></sp-menu></sp-dropdown></label>
+        <label class="field"><span>Profile</span><sp-dropdown id="path-profile"><sp-menu slot="options"><sp-menu-item value="jp-client-exact" selected>JP Client Exact</sp-menu-item><sp-menu-item value="compact">Compact</sp-menu-item></sp-menu></sp-dropdown></label>
+        <label class="field"><span>Anchors</span><sp-dropdown id="density"><sp-menu slot="options"><sp-menu-item value="normal" selected>Normal</sp-menu-item><sp-menu-item value="sparse">Sparse</sp-menu-item><sp-menu-item value="dense">Dense</sp-menu-item></sp-menu></sp-dropdown></label>
+        <label class="field"><span>Offset px</span><sp-textfield id="offset" type="number" value="0"></sp-textfield></label>
+      </div>
+
+      <sp-checkbox id="keep-holes" checked>Keep holes</sp-checkbox>
+      <sp-button id="analyze" variant="cta">Analyze with SAM2</sp-button>
+      <sp-button id="vectorize" variant="cta">Vectorize Path</sp-button>
+      <sp-button id="export-json" variant="secondary">Export Path JSON</sp-button>
+
+      <div id="quality" class="quality">No result yet.</div>
+      <div id="status" class="status">Loading controller…</div>
+    </section>
+  </body>
+</html>

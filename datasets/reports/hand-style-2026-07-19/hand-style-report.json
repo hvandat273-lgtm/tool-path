@@ -1,0 +1,222 @@
+{
+  "schemaVersion": "hand-style-report-v1",
+  "date": "2026-07-19",
+  "profile": "jp-client-exact",
+  "maxEdge": 0,
+  "includeInactive": false,
+  "cases": [
+    {
+      "case": "260702H_アールグレイB_茶葉",
+      "file": "260702H_アールグレイB_茶葉.path.json",
+      "source": {
+        "width": 6600,
+        "height": 4400
+      },
+      "manualStatistics": {
+        "pathItems": 1,
+        "subpaths": 142,
+        "anchors": 2918,
+        "inactiveSubpaths": 0,
+        "inactiveAnchors": 0
+      },
+      "handStyle": {
+        "gates": {
+          "sTwistFraction": false,
+          "tinyGapSegments": false,
+          "zeroHandleSideFraction": true,
+          "handleLengthOverChordMedian": true
+        },
+        "passed": 2,
+        "total": 4,
+        "values": {
+          "sTwistFraction": 0.02193,
+          "tinyGapSegments": 1,
+          "zeroHandleSideFraction": 0.256,
+          "handleLengthOverChordMedian": 0.486,
+          "anchors": 2918,
+          "subpaths": 142,
+          "chordPxMedian": 11.309
+        }
+      },
+      "oracle": {
+        "ok": true,
+        "elapsedSeconds": 9541.773,
+        "analysis": {
+          "width": 6600,
+          "height": 4400,
+          "scale": 1.0
+        },
+        "autoQuality": {
+          "qualityScore": 24.82,
+          "boundaryErrorP95": 1.663,
+          "boundaryErrorP99": 4.374,
+          "boundaryHausdorff": 20.993,
+          "topologyMatch": false,
+          "referenceTopology": {
+            "components": 52,
+            "holes": 121,
+            "euler": -69
+          },
+          "pathTopology": {
+            "components": 53,
+            "holes": 111,
+            "euler": -58
+          },
+          "anchorCount": 2186,
+          "meetsExactGeometry": false,
+          "requiresReview": true,
+          "orderedArcErrorP95": 4.024,
+          "orderedArcHausdorff": 4.111,
+          "lowConfidenceRegions": [],
+          "warnings": [
+            "Cubic handles were shortened to 88% to preserve path topology.",
+            "9 subpath(s) exceed the exact ordered-arc gate (limit 0.30px) but stay inside the 3.0px review band; inspect the marked areas.",
+            "Boundary P95 is 1.66px; target is 0.30px. Review marked areas.",
+            "Boundary P99 is 4.37px; target is 0.45px.",
+            "Boundary Hausdorff is 20.99px; target is 0.60px.",
+            "Path topology differs from the alpha/mask (component or hole count changed); result requires review."
+          ]
+        },
+        "autoStyle": {
+          "gates": {
+            "sTwistFraction": true,
+            "tinyGapSegments": false,
+            "zeroHandleSideFraction": false,
+            "handleLengthOverChordMedian": false
+          },
+          "passed": 1,
+          "total": 4,
+          "values": {
+            "sTwistFraction": 0.00732,
+            "tinyGapSegments": 50,
+            "zeroHandleSideFraction": 0.116,
+            "handleLengthOverChordMedian": 0.339,
+            "anchors": 2186,
+            "subpaths": 144,
+            "chordPxMedian": 12.71
+          }
+        },
+        "comparisonVsHand": {
+          "iou": 0.9904487649930437,
+          "precision": 0.9958452705290498,
+          "recall": 0.9945584944310505,
+          "boundaryP95": 2.0,
+          "boundaryP99": 4.196899890899658,
+          "boundaryHausdorff": 21.0
+        }
+      },
+      "anchorBudget": {
+        "hand": 2918,
+        "auto": 2186,
+        "ratio": 0.749,
+        "withinBudget": true
+      }
+    },
+    {
+      "case": "del-hits4_蛍光グリーンのフード型ニット帽",
+      "file": "del-hits4_蛍光グリーンのフード型ニット帽.path.json",
+      "source": {
+        "width": 1536,
+        "height": 2048
+      },
+      "manualStatistics": {
+        "pathItems": 1,
+        "subpaths": 19,
+        "anchors": 467,
+        "inactiveSubpaths": 0,
+        "inactiveAnchors": 0
+      },
+      "handStyle": {
+        "gates": {
+          "sTwistFraction": true,
+          "tinyGapSegments": true,
+          "zeroHandleSideFraction": true,
+          "handleLengthOverChordMedian": true
+        },
+        "passed": 4,
+        "total": 4,
+        "values": {
+          "sTwistFraction": 0.01071,
+          "tinyGapSegments": 0,
+          "zeroHandleSideFraction": 0.3587,
+          "handleLengthOverChordMedian": 0.43,
+          "anchors": 467,
+          "subpaths": 19,
+          "chordPxMedian": 13.991
+        }
+      },
+      "oracle": {
+        "ok": true,
+        "elapsedSeconds": 5597.885,
+        "analysis": {
+          "width": 1536,
+          "height": 2048,
+          "scale": 1.0
+        },
+        "autoQuality": {
+          "qualityScore": 15.5,
+          "boundaryErrorP95": 2.846,
+          "boundaryErrorP99": 5.018,
+          "boundaryHausdorff": 6.323,
+          "topologyMatch": false,
+          "referenceTopology": {
+            "components": 2,
+            "holes": 51,
+            "euler": -49
+          },
+          "pathTopology": {
+            "components": 1,
+            "holes": 46,
+            "euler": -45
+          },
+          "anchorCount": 335,
+          "meetsExactGeometry": false,
+          "requiresReview": true,
+          "orderedArcErrorP95": 6.324,
+          "orderedArcHausdorff": 6.361,
+          "lowConfidenceRegions": [],
+          "warnings": [
+            "2 subpath(s) exceed the exact ordered-arc gate (limit 0.30px) but stay inside the 3.0px review band; inspect the marked areas.",
+            "Boundary P95 is 2.85px; target is 0.30px. Review marked areas.",
+            "Boundary P99 is 5.02px; target is 0.45px.",
+            "Boundary Hausdorff is 6.32px; target is 0.60px.",
+            "Path topology differs from the alpha/mask (component or hole count changed); result requires review."
+          ]
+        },
+        "autoStyle": {
+          "gates": {
+            "sTwistFraction": true,
+            "tinyGapSegments": false,
+            "zeroHandleSideFraction": false,
+            "handleLengthOverChordMedian": true
+          },
+          "passed": 2,
+          "total": 4,
+          "values": {
+            "sTwistFraction": 0.0,
+            "tinyGapSegments": 6,
+            "zeroHandleSideFraction": 0.3746,
+            "handleLengthOverChordMedian": 0.343,
+            "anchors": 335,
+            "subpaths": 18,
+            "chordPxMedian": 17.25
+          }
+        },
+        "comparisonVsHand": {
+          "iou": 0.9900028174088152,
+          "precision": 0.9948897063089616,
+          "recall": 0.9950629033006824,
+          "boundaryP95": 3.0,
+          "boundaryP99": 4.996899604797363,
+          "boundaryHausdorff": 7.796899795532227
+        }
+      },
+      "anchorBudget": {
+        "hand": 467,
+        "auto": 335,
+        "ratio": 0.717,
+        "withinBudget": true
+      }
+    }
+  ]
+}

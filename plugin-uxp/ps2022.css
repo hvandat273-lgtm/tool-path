@@ -1,0 +1,56 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: #323232;
+  color: #f0f0f0;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  overflow-y: auto;
+}
+.panel-shell { display: block; padding: 14px; }
+.subtitle { display: block; color: #bdbdbd; margin: 2px 0 14px; }
+.field { display: block; margin: 0 0 10px; }
+.field span { display: block; color: #d8d8d8; margin: 0 0 4px; }
+input, select, sp-textfield, sp-dropdown {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 28px;
+  padding: 5px 7px;
+  color: #fff;
+  background: #202020;
+  border: 1px solid #606060;
+  border-radius: 3px;
+}
+.row { display: flex; margin: 0 0 12px; }
+.row sp-button { flex: 1; }
+.row sp-button + sp-button { margin-left: 8px; }
+.options { display: flex; flex-wrap: wrap; }
+.options .field { width: 48%; margin-right: 2%; }
+button, sp-button {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 31px;
+  margin: 0 0 8px;
+  padding: 6px 8px;
+  color: #fff;
+  background: #4a4a4a;
+  border: 1px solid #6b6b6b;
+  border-radius: 3px;
+}
+button.primary { background: #1473e6; border-color: #1473e6; font-weight: bold; }
+button:disabled, sp-button[disabled] { opacity: .55; }
+sp-checkbox { display: block; margin: 2px 0 12px; }
+.quality, .status {
+  display: block;
+  margin-top: 10px;
+  padding: 9px;
+  border-radius: 3px;
+  background: #242424;
+  color: #d8d8d8;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+.status { color: #8ecbff; border-left: 3px solid #1473e6; }
+.status.error { color: #ffb4b4; border-left-color: #e34b4b; }
